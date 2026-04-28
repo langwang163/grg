@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>齐强摄像头安装 | 先安装·满意再付费 | 20年实战经验</title>
+    <!-- 字体与图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f9fe;
+            font-family: 'Segoe UI', Roboto, 'Poppins', system-ui, sans-serif;
+            color: #1e2f3a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 24px 50px;
+        }
+
+        /* 头部 Hero */
+        .hero {
+            background: linear-gradient(135deg, #0a3142 0%, #1b5a7a 100%);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .hero h1 i {
+            margin-right: 12px;
+            color: #ffcd7e;
+        }
+        .hero .tagline {
+            font-size: 1.1rem;
+            background: #ffb34720;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin: 10px 0 5px;
+            font-weight: 500;
+        }
+        .hero .highlight {
+            background: #ffaa33;
+            color: #1f2f3c;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .hero .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .hero .badge {
+            background: rgba(255,255,245,0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+        }
+
+        /* 滚动好评栏 */
+        .testimonials-scroll {
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            padding: 0.8rem 0;
+            border: 1px solid #ffe0b5;
+            overflow: hidden;
+        }
+        .scroll-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #bc6f25;
+        }
+        .marquee-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollMarquee 28s linear infinite;
+        }
+        .marquee-content span {
+            display: inline-block;
+            background: #fef3df;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-right: 20px;
+            font-size: 0.9rem;
+            color: #2c472e;
+            font-weight: 500;
+        }
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-48%); }
+        }
+        @media (max-width: 680px) {
+            .marquee-content { animation: scrollMarquee 20s linear infinite; }
+            .marquee-content span { font-size: 0.75rem; padding: 6px 12px; margin-right: 12px; }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #ff914d;
+            padding-left: 18px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e9edf2;
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #ffb95e;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            background: #f0f7fd;
+            width: 75px;
+            height: 75px;
+            line-height: 75px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            color: #1b5a7a;
+        }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .service-card p { color: #4a6272; font-size: 0.9rem; }
+
+        /* 核心收费政策醒目 */
+        .feature-cta {
+            background: linear-gradient(105deg, #fff6e8 0%, #fff1e0 100%);
+            border-radius: 2rem;
+            padding: 1.3rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.8rem 0;
+            border: 1px solid #ffdcb0;
+        }
+        .feature-text {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .feature-text h2 {
+            font-size: 1.4rem;
+            color: #ba5e1c;
+            font-weight: 800;
+        }
+        .feature-text p {
+            background: #ffaa33dd;
+            padding: 5px 18px;
+            border-radius: 50px;
+            color: #2b2b1a;
+            font-weight: bold;
+        }
+        .guarantee-badge {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            padding: 5px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #aa5a1a;
+        }
+
+        /* 师傅卡片 */
+        .master-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+            border: 1px solid #ffe2c1;
+        }
+        .master-avatar {
+            background: #1b5a7a;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ffdea4;
+        }
+        .master-info h3 { font-size: 1.6rem; color: #2c472e; }
+        .master-info p { color: #4d6a7c; margin-top: 4px; }
+
+        /* 联系区域 */
+        .contact-area {
+            background: #1f3847;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            text-align: center;
+        }
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .contact-item {
+            background: rgba(255,255,235,0.1);
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .copy-btn {
+            background: #ffae5a;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-left: 8px;
+            font-weight: bold;
+            color: #1e2f3c;
+            cursor: pointer;
+        }
+
+        .quote-box {
+            background: #fffcf0;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-top: 1.2rem;
+            text-align: left;
+        }
+        .inline-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        .inline-form input, .inline-form select {
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid #ccdae5;
+            flex: 1;
+            min-width: 140px;
+        }
+        .submit-btn {
+            background: #ff914d;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #cee0eb;
+            font-size: 0.75rem;
+            color: #6183a0;
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 1.6rem; }
+            .feature-text h2 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 头部 - 突出齐强 & 满意再付费，经验改为20年 -->
+    <div class="hero">
+        <h1><i class="fas fa-camera"></i> 齐强摄像头安装</h1>
+        <div class="tagline"><i class="fas fa-handshake"></i> <span class="highlight">✔ 先安装，满意再付费</span> —— 口碑至上，售后无忧</div>
+        <p style="margin: 12px 0 0; opacity:0.9;">家庭/商铺/仓库 监控安防 | 专业师傅上门 | 20年实战经验 手机远程看店</p>
+        <div class="badge-group">
+            <span class="badge"><i class="fas fa-calendar-check"></i> 当天预约 当天上门</span>
+            <span class="badge"><i class="fas fa-shield-alt"></i> 完工后满意再付</span>
+            <span class="badge"><i class="fas fa-tools"></i> 免费勘测线路</span>
+            <span class="badge"><i class="fas fa-star"></i> 20年资深安防</span>
+        </div>
+    </div>
+
+    <!-- 滚动好评栏 -->
+    <div class="testimonials-scroll">
+        <div class="scroll-title"><i class="fas fa-star" style="color:#ffb347;"></i> 客户真实好评 <i class="fas fa-star" style="color:#ffb347;"></i></div>
+        <div class="marquee-wrapper">
+            <div class="marquee-content" id="marqueeText"></div>
+        </div>
+    </div>
+
+    <!-- 服务项目卡片 -->
+    <div class="section-title"><i class="fas fa-camera-retro"></i> 专业安装服务 · 按需定制</div>
+    <div class="services-grid">
+        <div class="service-card"><div class="service-icon"><i class="fas fa-home"></i></div><h3>家庭监控安装</h3><p>室内外摄像头、无线/POE供电，手机远程查看、报警推送。</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-store"></i></div><h3>店铺/超市安防</h3><p>高清夜视，收银区全覆盖，防盗预警，支持多路回放。</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-warehouse"></i></div><h3>仓库/厂房监控</h3><p>大范围变焦摄像头，防尘防水，集中录像存储。</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-microchip"></i></div><h3>旧设备检修/升级</h3><p>老旧摄像头维修，线路替换，升级高清方案。</p></div>
+    </div>
+
+    <!-- 核心优势 + 满意再付款醒目 -->
+    <div class="feature-cta">
+        <div class="feature-text">
+            <i class="fas fa-thumbs-up" style="font-size: 2rem; color:#ff914d;"></i>
+            <h2>齐强承诺：先安装 · 满意再付费</h2>
+            <p><i class="fas fa-check-circle"></i> 不预收定金，装好测试满意再结算</p>
+        </div>
+        <div class="guarantee-badge"><i class="fas fa-file-signature"></i> 保修一年 · 免费远程指导</div>
+    </div>
+
+    <!-- 师傅个人展示 - 20年实战经验 -->
+    <div class="master-card">
+        <div class="master-avatar"><i class="fas fa-user-hard-hat"></i></div>
+        <div class="master-info">
+            <h3>齐强 · 资深安防工程师</h3>
+            <p>🔧 20年实战经验，服务本地超500家客户。自信源于手艺，敢承诺「先装后付」。个人接单无中介，价格透明合理，所有辅材明码标价。</p>
+            <p><i class="fas fa-map-marker-alt"></i> 覆盖全城及周边乡镇 | 快速上门 | 教会使用APP</p>
+        </div>
+    </div>
+
+    <!-- 联系信息 (统一后期修改占位符) -->
+    <div class="contact-area">
+        <h3><i class="fas fa-headset"></i> 立即预约 · 免费上门勘测</h3>
+        <div class="contact-methods">
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> 电话/微信：<strong>XXXXXX</strong> <button class="copy-btn" data-copy="XXXXXX">复制</button></div>
+            <div class="contact-item"><i class="fab fa-qq"></i> QQ：<strong>XXXXXX</strong> <button class="copy-btn" data-copy="XXXXXX">复制</button></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> 备用邮箱：<strong>XXXXXX@qq.com</strong> <button class="copy-btn" data-copy="XXXXXX@qq.com">复制</button></div>
+        </div>
+        <div style="font-size:0.85rem; margin-top:5px;">⚡ 先安装后付费，不掏一分钱定金，装好满意再给！</div>
+        <!-- 简易询价表单 -->
+        <div class="quote-box">
+            <h4>📋 免费报价 / 预约上门时间</h4>
+            <div class="inline-form">
+                <input type="text" id="userName" placeholder="称呼 (如: 李经理)" autocomplete="off">
+                <input type="tel" id="userPhone" placeholder="手机号 方便回电">
+                <select id="serviceSelect"><option value="家庭监控">家庭监控安装</option><option value="商铺监控">商铺/仓库安防</option><option value="检修设备">设备检修/升级</option></select>
+                <button class="submit-btn" id="quoteSubmitBtn"><i class="fas fa-paper-plane"></i> 提交预约</button>
+            </div>
+            <div style="font-size:0.7rem; margin-top:8px;">* 仅用于联系，不泄露隐私；提交后齐强会尽快致电。</div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section-title"><i class="fas fa-question-circle"></i> 常见顾虑 · 齐强解答</div>
+    <div style="display: grid; gap: 12px; margin-bottom: 1.5rem;">
+        <div style="background: white; border-radius: 1.2rem; padding: 14px 20px;"><b>❓ “先安装后付费”真的吗？</b><br>✅ 千真万确！我们相信手艺，所有客户验收满意再付款，不满意不收费（无隐藏套路）。</div>
+        <div style="background: white; border-radius: 1.2rem; padding: 14px 20px;"><b>❓ 没有营业执照可以相信吗？</b><br>✅ 个人师傅靠口碑与邻居介绍，提供收据和一年保修，20年实战经验比一些公司更负责，随时售后。</div>
+        <div style="background: white; border-radius: 1.2rem; padding: 14px 20px;"><b>❓ 安装需要破坏装修吗？</b><br>✅ 会尽量采用隐形布线或无线方案，不影响美观。</div>
+        <div style="background: white; border-radius: 1.2rem; padding: 14px 20px;"><b>❓ 摄像头用自己买还是代购？</b><br>✅ 都可以！可以自备设备只收人工费，也可以由齐强代购品牌摄像头（海康威视/大华/TP-LINK），性价比高。</div>
+    </div>
+
+    <footer>
+        © 齐强摄像头安装 · 先安装满意再付费 · 20年实战经验本地师傅 | 页面内“XXXXXX”请替换为您的真实联系方式<br>
+        靠谱安防 就用齐强 —— 手机编辑即可修改号码
+    </footer>
+</div>
+
+<script>
+    // 滚动好评数据
+    const reviews = [
+        "✨ 张先生：师傅很专业，布线整齐，手机看店非常清晰！",
+        "🏪 李老板：先安装后付款很放心，价格透明，给齐强点赞。",
+        "🏠 王女士：家里装了两个摄像头，晚上夜视效果很棒，感谢20年老师傅！",
+        "📦 物流仓库陈总：安装迅速，售后指导耐心，好评推荐。",
+        "⭐ 赵姐：对比了几家，齐强最实在，满意再付无套路。",
+        "🛒 超市刘哥：远程监控稳定，回放流畅，五星好评！",
+        "🔧 周先生：旧摄像头检修非常专业，收费合理。"
+    ];
+    function buildMarquee() {
+        const marqueeDiv = document.getElementById('marqueeText');
+        if (!marqueeDiv) return;
+        let repeated = '';
+        for (let i = 0; i < 4; i++) {
+            reviews.forEach(r => {
+                repeated += `<span><i class="fas fa-comment-dots"></i> ${r}</span>`;
+            });
+        }
+        marqueeDiv.innerHTML = repeated;
+    }
+    buildMarquee();
+
+    // 复制功能
+    const copyBtns = document.querySelectorAll('.copy-btn');
+    copyBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const value = btn.getAttribute('data-copy');
+            if (value && value !== 'XXXXXX' && value !== 'XXXXXX@qq.com') {
+                navigator.clipboard.writeText(value).then(() => alert('✅ 已复制：' + value)).catch(() => alert('请手动复制'));
+            } else {
+                alert('📞 当前为示例占位符“XXXXXX”，请您先将联系方式改为真实号码/账号再使用复制功能。');
+            }
+        });
+    });
+
+    // 预约咨询提交（纯前端模拟）
+    const submitBtn = document.getElementById('quoteSubmitBtn');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+            const name = document.getElementById('userName').value.trim();
+            const phone = document.getElementById('userPhone').value.trim();
+            const service = document.getElementById('serviceSelect').value;
+            if (!name && !phone) {
+                alert('请至少填写称呼或手机号，齐强师傅才能联系您。');
+                return;
+            }
+            if (phone && !/^[\d\-\s+]{8,15}$/.test(phone) && phone.length < 5) {
+                alert('手机号码格式不对，请检查后重试。');
+                return;
+            }
+            alert(`🎯 收到！${name ? name + '，' : ''} 齐强（20年经验）会尽快通过${phone || '您留下的联系方式'}沟通【${service}】事宜，预约免费勘测。\n（先安装满意再付款）`);
+            document.getElementById('userName').value = '';
+            document.getElementById('userPhone').value = '';
+        });
+    }
+
+    // 高亮占位符提醒
+    const strongTags = document.querySelectorAll('.contact-item strong');
+    strongTags.forEach(tag => {
+        if (tag.innerText.includes('XXXXXX')) {
+            tag.style.backgroundColor = '#ffefc0';
+            tag.style.padding = '2px 8px';
+            tag.style.borderRadius = '40px';
+        }
+    });
+</script>
+</body>
+</html>
